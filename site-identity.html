@@ -1,111 +1,106 @@
 ---
 layout: default
 title: "Publish a DID for Your Website"
-description: "How to publish a W3C DID that WeDID can resolve from the current domain, with plain HTML, CMS, and third-party hosting examples."
+description: "How to publish a W3C DID that WeDID can resolve from the current domain."
 permalink: /site-identity/
 ---
 
 <div class="bg-white">
   {% include nav.html %}
 
-  <main class="isolate">
-    <section class="relative overflow-hidden pt-14">
-      <div
-        class="absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80"
-        aria-hidden="true"
-      >
-        <div
-          class="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-primary-400 to-secondary-400 opacity-30 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]"
-          style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)"
-        ></div>
-      </div>
-
-      <div class="mx-auto max-w-7xl px-6 py-24 lg:px-8">
-        <div class="mx-auto max-w-3xl text-center">
-          <span class="inline-flex items-center rounded-full bg-primary-50 px-4 py-1 text-sm font-medium text-primary-700 ring-1 ring-inset ring-primary-600/20">
-            WeDID Setup Guide
+  <main>
+    <section class="border-b border-neutral-200 bg-neutral-50">
+      <div class="mx-auto max-w-5xl px-6 py-20 lg:px-8">
+        <div class="max-w-3xl">
+          <span class="inline-flex items-center rounded-full bg-white px-4 py-1 text-sm font-medium text-primary-700 ring-1 ring-inset ring-neutral-200">
+            WeDID Guide
           </span>
           <h1 class="mt-6 text-balance text-5xl font-semibold tracking-tight text-gray-900 sm:text-6xl">
             Publish a DID for your website
           </h1>
-          <p class="mt-8 text-pretty text-lg font-medium text-gray-600 sm:text-xl/8">
-            The goal is simple: a visitor lands on your domain, and the browser can resolve your identity without asking them for a URL, path, or manual DID input.
+          <p class="mt-6 max-w-2xl text-lg/8 text-gray-600">
+            The goal is simple: someone visits your domain, and the browser can resolve your identity without asking them for a URL, path, or manual DID input.
           </p>
         </div>
-      </div>
-    </section>
-
-    <section class="mx-auto max-w-5xl px-6 pb-8 lg:px-8">
-      <div class="rounded-3xl border border-neutral-200 bg-neutral-50 p-8">
-        <h2 class="text-2xl font-semibold tracking-tight text-gray-900">
-          The short version
-        </h2>
-        <div class="mt-6 grid gap-4 md:grid-cols-3">
-          <div class="rounded-2xl bg-white p-5 ring-1 ring-neutral-200">
-            <h3 class="text-base font-semibold text-gray-900">Best default</h3>
+        <div class="mt-10 grid gap-4 md:grid-cols-3">
+          <div class="rounded-2xl border border-neutral-200 bg-white p-5">
+            <h2 class="text-base font-semibold text-gray-900">Best default</h2>
             <p class="mt-2 text-sm/6 text-gray-600">
               Use <code>did:web:example.com</code> and publish <code>/.well-known/did.json</code> on the same domain.
             </p>
           </div>
-          <div class="rounded-2xl bg-white p-5 ring-1 ring-neutral-200">
-            <h3 class="text-base font-semibold text-gray-900">If the DID has a path</h3>
+          <div class="rounded-2xl border border-neutral-200 bg-white p-5">
+            <h2 class="text-base font-semibold text-gray-900">If the DID has a path</h2>
             <p class="mt-2 text-sm/6 text-gray-600">
-              Add an explicit page hint such as <code>&lt;link rel="did"&gt;</code> or <code>&lt;meta name="did"&gt;</code>.
+              Add an explicit page hint with <code>&lt;link rel="did"&gt;</code> or <code>&lt;meta name="did"&gt;</code>.
             </p>
           </div>
-          <div class="rounded-2xl bg-white p-5 ring-1 ring-neutral-200">
-            <h3 class="text-base font-semibold text-gray-900">If a third party hosts it</h3>
+          <div class="rounded-2xl border border-neutral-200 bg-white p-5">
+            <h2 class="text-base font-semibold text-gray-900">If a third party hosts it</h2>
             <p class="mt-2 text-sm/6 text-gray-600">
-              Your site can still point to that DID, for example a profile or commerce DID hosted by <code>qart.app</code>.
+              Your site can still point to that DID, including one hosted by <code>qart.app</code>.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="mx-auto max-w-5xl px-6 py-8 lg:px-8">
-      <div class="mx-auto max-w-3xl">
+    <section class="mx-auto max-w-5xl px-6 py-16 lg:px-8">
+      <div class="max-w-3xl">
         <h2 class="text-3xl font-semibold tracking-tight text-gray-900">
           What WeDID checks
         </h2>
-        <ol class="mt-6 space-y-4 text-base/8 text-gray-600">
-          <li>1. Derive <code>did:web:example.com</code> from the current host.</li>
-          <li>2. Fetch <code>https://example.com/.well-known/did.json</code>.</li>
-          <li>3. Verify that the returned document ID matches the derived DID.</li>
-          <li>4. If no root-domain DID is found, look for explicit page hints such as <code>&lt;meta name="did"&gt;</code> or <code>&lt;link rel="did"&gt;</code>.</li>
+        <ol class="mt-6 space-y-3 text-base/8 text-gray-600">
+          <li>1. Read the current host, such as <code>example.com</code>.</li>
+          <li>2. Derive <code>did:web:example.com</code>.</li>
+          <li>3. Fetch <code>https://example.com/.well-known/did.json</code>.</li>
+          <li>4. Verify that the returned document ID matches the derived DID.</li>
+          <li>5. If no root-domain DID is found, look for explicit page hints.</li>
         </ol>
-        <p class="mt-6 text-base/8 text-gray-600">
-          That means a user can simply visit your website. The domain is the input.
-        </p>
       </div>
     </section>
 
-    <section class="mx-auto max-w-5xl px-6 py-8 lg:px-8">
-      <div class="grid gap-8 lg:grid-cols-3">
-        <div class="lg:col-span-1">
-          <h2 class="text-3xl font-semibold tracking-tight text-gray-900">
-            Option 1
-          </h2>
-          <p class="mt-2 text-lg text-gray-600">
-            Your domain hosts its own DID
-          </p>
-        </div>
-        <div class="lg:col-span-2 rounded-3xl border border-neutral-200 p-8">
-          <p class="text-base/8 text-gray-600">
+    <section class="mx-auto max-w-5xl px-6 py-4 lg:px-8">
+      <div class="grid gap-6 lg:grid-cols-3">
+        <article class="rounded-3xl border border-neutral-200 p-7">
+          <h2 class="text-xl font-semibold text-gray-900">Root-domain DID</h2>
+          <p class="mt-3 text-sm/7 text-gray-600">
             This is the cleanest setup and should be the default recommendation.
           </p>
-          <div class="mt-6 space-y-4 text-sm/7 text-gray-700">
-            <p>Your site:</p>
-            <pre class="overflow-x-auto rounded-2xl bg-neutral-950 p-4 text-sm text-neutral-100"><code>https://example.com</code></pre>
-            <p>Your DID:</p>
-            <pre class="overflow-x-auto rounded-2xl bg-neutral-950 p-4 text-sm text-neutral-100"><code>did:web:example.com</code></pre>
-            <p>Required file:</p>
-            <pre class="overflow-x-auto rounded-2xl bg-neutral-950 p-4 text-sm text-neutral-100"><code>https://example.com/.well-known/did.json</code></pre>
-          </div>
-          <p class="mt-6 text-base/8 text-gray-600">
-            Minimal example:
+          <pre class="mt-5 overflow-x-auto rounded-2xl bg-neutral-950 p-4 text-sm text-neutral-100"><code>did:web:example.com</code></pre>
+          <pre class="mt-4 overflow-x-auto rounded-2xl bg-neutral-950 p-4 text-sm text-neutral-100"><code>https://example.com/.well-known/did.json</code></pre>
+        </article>
+
+        <article class="rounded-3xl border border-neutral-200 p-7">
+          <h2 class="text-xl font-semibold text-gray-900">Path-based DID</h2>
+          <p class="mt-3 text-sm/7 text-gray-600">
+            Use this for profiles, merchants, creators, or user-owned spaces under a shared domain.
           </p>
-          <pre class="mt-4 overflow-x-auto rounded-2xl bg-neutral-950 p-4 text-sm text-neutral-100"><code>{
+          <pre class="mt-5 overflow-x-auto rounded-2xl bg-neutral-950 p-4 text-sm text-neutral-100"><code>did:web:example.com:users:alice</code></pre>
+          <pre class="mt-4 overflow-x-auto rounded-2xl bg-neutral-950 p-4 text-sm text-neutral-100"><code>&lt;link rel="did" href="did:web:example.com:users:alice"&gt;</code></pre>
+        </article>
+
+        <article class="rounded-3xl border border-neutral-200 p-7">
+          <h2 class="text-xl font-semibold text-gray-900">Third-party DID</h2>
+          <p class="mt-3 text-sm/7 text-gray-600">
+            When another service is the source of truth, point to that DID from your own site.
+          </p>
+          <pre class="mt-5 overflow-x-auto rounded-2xl bg-neutral-950 p-4 text-sm text-neutral-100"><code>did:web:qart.app:users:fresh-farms</code></pre>
+          <pre class="mt-4 overflow-x-auto rounded-2xl bg-neutral-950 p-4 text-sm text-neutral-100"><code>&lt;meta name="did" content="did:web:qart.app:users:fresh-farms"&gt;</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-5xl px-6 py-16 lg:px-8">
+      <div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+        <div class="rounded-3xl border border-neutral-200 p-8">
+          <h2 class="text-3xl font-semibold tracking-tight text-gray-900">
+            Minimal did.json
+          </h2>
+          <p class="mt-4 text-base/8 text-gray-600">
+            If your domain hosts its own DID, this is the main file that matters:
+          </p>
+          <pre class="mt-6 overflow-x-auto rounded-2xl bg-neutral-950 p-4 text-sm text-neutral-100"><code>{
   "@context": ["https://www.w3.org/ns/did/v1"],
   "id": "did:web:example.com",
   "verificationMethod": [
@@ -122,160 +117,71 @@ permalink: /site-identity/
     }
   ],
   "authentication": ["did:web:example.com#key-1"],
-  "assertionMethod": ["did:web:example.com#key-1"],
-  "service": [
-    {
-      "id": "did:web:example.com#profile",
-      "type": "ProfilePage",
-      "serviceEndpoint": "https://example.com/"
-    }
-  ]
+  "assertionMethod": ["did:web:example.com#key-1"]
 }</code></pre>
         </div>
-      </div>
-    </section>
 
-    <section class="mx-auto max-w-5xl px-6 py-8 lg:px-8">
-      <div class="grid gap-8 lg:grid-cols-3">
-        <div class="lg:col-span-1">
-          <h2 class="text-3xl font-semibold tracking-tight text-gray-900">
-            Option 2
-          </h2>
-          <p class="mt-2 text-lg text-gray-600">
-            Your DID uses a path
-          </p>
-        </div>
-        <div class="lg:col-span-2 rounded-3xl border border-neutral-200 p-8">
-          <p class="text-base/8 text-gray-600">
-            If your DID is not the root domain, the extension should not guess the path.
-          </p>
-          <div class="mt-6 grid gap-4 md:grid-cols-2">
-            <div>
-              <p class="text-sm font-semibold text-gray-900">Example DID</p>
-              <pre class="mt-3 overflow-x-auto rounded-2xl bg-neutral-950 p-4 text-sm text-neutral-100"><code>did:web:example.com:users:alice</code></pre>
-            </div>
-            <div>
-              <p class="text-sm font-semibold text-gray-900">Resolves to</p>
-              <pre class="mt-3 overflow-x-auto rounded-2xl bg-neutral-950 p-4 text-sm text-neutral-100"><code>https://example.com/users/alice/did.json</code></pre>
-            </div>
+        <div class="space-y-6">
+          <div class="rounded-3xl border border-neutral-200 bg-neutral-50 p-8">
+            <h2 class="text-2xl font-semibold tracking-tight text-gray-900">
+              Plain HTML
+            </h2>
+            <p class="mt-4 text-base/8 text-gray-600">
+              If your DID is path-based or third-party hosted, add one explicit hint in the page head:
+            </p>
+            <pre class="mt-6 overflow-x-auto rounded-2xl bg-neutral-950 p-4 text-sm text-neutral-100"><code>&lt;link rel="did" href="did:web:qart.app:users:fresh-farms"&gt;</code></pre>
           </div>
-          <p class="mt-6 text-base/8 text-gray-600">
-            In this case, add an explicit hint on the page:
-          </p>
-          <pre class="mt-4 overflow-x-auto rounded-2xl bg-neutral-950 p-4 text-sm text-neutral-100"><code>&lt;link rel="did" href="did:web:example.com:users:alice"&gt;</code></pre>
-          <p class="mt-4 text-base/8 text-gray-600">
-            Or:
-          </p>
-          <pre class="mt-4 overflow-x-auto rounded-2xl bg-neutral-950 p-4 text-sm text-neutral-100"><code>&lt;meta name="did" content="did:web:example.com:users:alice"&gt;</code></pre>
-        </div>
-      </div>
-    </section>
 
-    <section class="mx-auto max-w-5xl px-6 py-8 lg:px-8">
-      <div class="grid gap-8 lg:grid-cols-3">
-        <div class="lg:col-span-1">
-          <h2 class="text-3xl font-semibold tracking-tight text-gray-900">
-            Option 3
-          </h2>
-          <p class="mt-2 text-lg text-gray-600">
-            A third party hosts the DID
-          </p>
-        </div>
-        <div class="lg:col-span-2 rounded-3xl border border-neutral-200 p-8">
-          <p class="text-base/8 text-gray-600">
-            Sometimes the canonical DID does not live on your own domain. Your site can still point to it explicitly.
-          </p>
-          <div class="mt-6 space-y-4">
-            <p class="text-sm font-semibold text-gray-900">Example</p>
-            <pre class="overflow-x-auto rounded-2xl bg-neutral-950 p-4 text-sm text-neutral-100"><code>did:web:qart.app:users:fresh-farms</code></pre>
+          <div class="rounded-3xl border border-neutral-200 bg-neutral-50 p-8">
+            <h2 class="text-2xl font-semibold tracking-tight text-gray-900">
+              Stronger linkage
+            </h2>
+            <p class="mt-4 text-base/8 text-gray-600">
+              If your website and canonical DID live on different systems, you can also publish:
+            </p>
+            <pre class="mt-6 overflow-x-auto rounded-2xl bg-neutral-950 p-4 text-sm text-neutral-100"><code>/.well-known/did-configuration.json</code></pre>
           </div>
-          <p class="mt-6 text-base/8 text-gray-600">
-            Add a page hint:
-          </p>
-          <pre class="mt-4 overflow-x-auto rounded-2xl bg-neutral-950 p-4 text-sm text-neutral-100"><code>&lt;link rel="did" href="did:web:qart.app:users:fresh-farms"&gt;</code></pre>
-          <p class="mt-6 text-base/8 text-gray-600">
-            If you want stronger linkage between your domain and that third-party DID, you can also publish:
-          </p>
-          <pre class="mt-4 overflow-x-auto rounded-2xl bg-neutral-950 p-4 text-sm text-neutral-100"><code>/.well-known/did-configuration.json</code></pre>
         </div>
       </div>
     </section>
 
-    <section class="mx-auto max-w-5xl px-6 py-8 lg:px-8">
+    <section class="mx-auto max-w-5xl px-6 py-4 lg:px-8">
       <div class="rounded-3xl border border-neutral-200 p-8">
         <h2 class="text-3xl font-semibold tracking-tight text-gray-900">
-          Plain HTML example
+          CMS notes
         </h2>
-        <p class="mt-4 text-base/8 text-gray-600">
-          If you control raw HTML, a root-domain DID requires no page hint at all as long as <code>/.well-known/did.json</code> exists and matches the site host.
-        </p>
-        <pre class="mt-6 overflow-x-auto rounded-2xl bg-neutral-950 p-4 text-sm text-neutral-100"><code>&lt;!doctype html&gt;
-&lt;html lang="en"&gt;
-&lt;head&gt;
-  &lt;meta charset="utf-8"&gt;
-  &lt;title&gt;Example&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;h1&gt;Example&lt;/h1&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <p class="mt-6 text-base/8 text-gray-600">
-          If the DID is path-based or third-party hosted, add one explicit hint in the page head:
-        </p>
-        <pre class="mt-6 overflow-x-auto rounded-2xl bg-neutral-950 p-4 text-sm text-neutral-100"><code>&lt;!doctype html&gt;
-&lt;html lang="en"&gt;
-&lt;head&gt;
-  &lt;meta charset="utf-8"&gt;
-  &lt;title&gt;Fresh Farms&lt;/title&gt;
-  &lt;link rel="did" href="did:web:qart.app:users:fresh-farms"&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;h1&gt;Fresh Farms&lt;/h1&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-      </div>
-    </section>
-
-    <section class="mx-auto max-w-5xl px-6 py-8 lg:px-8">
-      <div class="rounded-3xl border border-neutral-200 p-8">
-        <h2 class="text-3xl font-semibold tracking-tight text-gray-900">
-          CMS patterns
-        </h2>
-        <p class="mt-4 text-base/8 text-gray-600">
-          The CMS matters less than two capabilities: can it serve <code>/.well-known/did.json</code>, and can it inject a tag into the page head?
-        </p>
         <div class="mt-8 grid gap-4 md:grid-cols-3">
           <div class="rounded-2xl bg-neutral-50 p-5 ring-1 ring-neutral-200">
             <h3 class="text-base font-semibold text-gray-900">WordPress</h3>
             <p class="mt-2 text-sm/6 text-gray-600">
-              Serve the DID document through your host or CDN. Add <code>meta</code> or <code>link rel="did"</code> in the theme header or with a header injection plugin.
+              Serve <code>/.well-known/did.json</code> through your host or CDN. Add the DID hint in the theme header or with a header injection plugin.
             </p>
           </div>
           <div class="rounded-2xl bg-neutral-50 p-5 ring-1 ring-neutral-200">
             <h3 class="text-base font-semibold text-gray-900">Ghost</h3>
             <p class="mt-2 text-sm/6 text-gray-600">
-              Use Code Injection for the page head. Serve <code>/.well-known/did.json</code> through your web server, reverse proxy, or edge layer.
+              Use Code Injection for the page head. Serve the DID document through your web server, reverse proxy, or edge layer.
             </p>
           </div>
           <div class="rounded-2xl bg-neutral-50 p-5 ring-1 ring-neutral-200">
             <h3 class="text-base font-semibold text-gray-900">Hosted builders</h3>
             <p class="mt-2 text-sm/6 text-gray-600">
-              For Webflow, Squarespace, and similar tools, use custom head code. If the platform cannot serve <code>/.well-known</code>, use a proxy or a third-party DID plus a page hint.
+              If the platform cannot serve <code>/.well-known</code>, use a proxy or a third-party DID plus a page hint.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="mx-auto max-w-5xl px-6 py-8 lg:px-8">
-      <div class="rounded-3xl border border-neutral-200 p-8">
-        <h2 class="text-3xl font-semibold tracking-tight text-gray-900">
+    <section class="mx-auto max-w-5xl px-6 py-16 lg:px-8">
+      <div class="rounded-3xl bg-neutral-950 p-8 text-white">
+        <h2 class="text-3xl font-semibold tracking-tight">
           Qart example
         </h2>
-        <p class="mt-4 text-base/8 text-gray-600">
-          If Qart hosts the DID, the DID document can advertise a commerce endpoint while your own website points to that DID.
+        <p class="mt-4 max-w-2xl text-base/8 text-neutral-200">
+          Your public site can live on one domain while Qart hosts the DID and commerce endpoint.
         </p>
-        <pre class="mt-6 overflow-x-auto rounded-2xl bg-neutral-950 p-4 text-sm text-neutral-100"><code>{
+        <pre class="mt-6 overflow-x-auto rounded-2xl bg-black/40 p-4 text-sm text-neutral-100"><code>{
   "id": "did:web:qart.app:users:fresh-farms",
   "service": [
     {
@@ -285,31 +191,14 @@ permalink: /site-identity/
     }
   ]
 }</code></pre>
-        <pre class="mt-6 overflow-x-auto rounded-2xl bg-neutral-950 p-4 text-sm text-neutral-100"><code>&lt;link rel="did" href="did:web:qart.app:users:fresh-farms"&gt;</code></pre>
-      </div>
-    </section>
-
-    <section class="mx-auto max-w-5xl px-6 py-8 lg:px-8">
-      <div class="rounded-3xl bg-neutral-950 p-8 text-white">
-        <h2 class="text-3xl font-semibold tracking-tight">
-          Recommended rollout
-        </h2>
-        <ol class="mt-6 space-y-4 text-base/8 text-neutral-200">
-          <li>1. Use a root-domain <code>did:web</code> on the site’s own domain when possible.</li>
-          <li>2. Use a path-based <code>did:web</code> only when the site needs a user, merchant, or profile-level identity.</li>
-          <li>3. Use a third-party DID with an explicit page hint when another service is the source of truth.</li>
-        </ol>
-        <p class="mt-6 text-base/8 text-neutral-200">
-          That keeps the product behavior clean: visit a site, resolve its identity, then connect to the services in its DID document.
-        </p>
       </div>
     </section>
   </main>
 
-  <footer class="mx-auto max-w-7xl px-6 pb-8 pt-16 lg:px-8">
+  <footer class="mx-auto max-w-7xl px-6 pb-8 lg:px-8">
     <div class="border-t border-gray-900/10 pt-8">
       <p class="text-sm/6 text-gray-500">
-        WeDID lets the browser treat a domain as an identity entry point.
+        Visit a site. Resolve its identity. Connect to the services in its DID document.
       </p>
     </div>
   </footer>
