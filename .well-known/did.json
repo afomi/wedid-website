@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/did/v1",
+    "https://w3id.org/security/suites/jws-2020/v1"
+  ],
+  "id": "did:web:wedid.app",
+  "alsoKnownAs": [
+    "https://wedid.app/"
+  ],
+  "verificationMethod": [
+    {
+      "id": "did:web:wedid.app#key-1",
+      "type": "JsonWebKey2020",
+      "controller": "did:web:wedid.app",
+      "publicKeyJwk": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "8MBFvYG1ofYFKJLUv2FK_TVLdmr2yc28q0UEp1bo_Yo",
+        "y": "9FPmfoJr1Oqh8-T65RPj3lL-YqtjEJPr_BHgF2QxUVw"
+      }
+    }
+  ],
+  "authentication": [
+    "did:web:wedid.app#key-1"
+  ],
+  "assertionMethod": [
+    "did:web:wedid.app#key-1"
+  ],
+  "service": [
+    {
+      "id": "did:web:wedid.app#site",
+      "type": "Website",
+      "serviceEndpoint": "https://wedid.app/"
+    }
+  ]
+}
