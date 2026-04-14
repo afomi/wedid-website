@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#3b5fd6"/>
+
+  <g transform="translate(100,110)" stroke="#111111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <rect x="0" y="0" width="120" height="96" rx="14" ry="14"/>
+    <line x1="75" y1="28" x2="100" y2="28"/>
+    <line x1="75" y1="48" x2="100" y2="48"/>
+    <line x1="75" y1="68" x2="100" y2="68"/>
+    <circle cx="40" cy="37" r="11"/>
+    <path d="M22 72 C 28 60, 52 60, 58 72"/>
+  </g>
+
+  <text x="100" y="300" font-family="Public Sans, -apple-system, Helvetica, Arial, sans-serif" font-size="88" font-weight="700" fill="#111111">
+    Who did? <tspan fill="#3b5fd6">We DID.</tspan>
+  </text>
+  <text x="100" y="378" font-family="Public Sans, -apple-system, Helvetica, Arial, sans-serif" font-size="38" font-weight="600" fill="#1e1e1e">
+    Resolve authorship. Verify signatures.
+  </text>
+  <text x="100" y="440" font-family="Public Sans, -apple-system, Helvetica, Arial, sans-serif" font-size="26" font-weight="400" fill="#555555">
+    Browser extension · W3C DID resolver · Open source
+  </text>
+
+  <g transform="translate(100,540)" font-family="ui-monospace, Menlo, Monaco, monospace" font-size="22" fill="#3b5fd6">
+    <text>did:web:wedid.app</text>
+  </g>
+  <text x="1100" y="562" text-anchor="end" font-family="Public Sans, -apple-system, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#777777">
+    wedid.app
+  </text>
+</svg>
