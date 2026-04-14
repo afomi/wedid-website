@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "description": "jekyll with tailwind to s3 via github actions",
   "dependencies": {
-    "@tailwindcss/cli": "^4.1.0"
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.2.2"
   },
   "scripts": {
     "build:css": "npx @tailwindcss/cli -i ./assets/css/tailwind.css -o ./assets/css/main.css --minify",

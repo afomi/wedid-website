@@ -2,15 +2,18 @@ url: "" # the base hostname & protocol for your site, e.g. http://example.com
 # baseurl: "" # the subpath of your site, e.g. /blog
 baseurl: ""
 
-title: "Own Your Website" # the name of your site, e.g. ACME Corp.
+title: "WeDID" # the name of your site, e.g. ACME Corp.
 
-description: "A simple, modern template for building your own website."
+description: "Universal DID resolver for the browser. Turn any website into a verifiable identity."
 
 permalink: /blog/:title/
 
 plugins:
   - jekyll-feed
   - jekyll-sitemap
+
+include:
+  - .well-known
 
 exclude:
   - package.json
