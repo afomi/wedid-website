@@ -4,6 +4,7 @@
   "description": "jekyll with tailwind to s3 via github actions",
   "dependencies": {
     "@tailwindcss/cli": "^4.1.0",
+    "@tailwindcss/typography": "^0.5.19",
     "tailwindcss": "^4.2.2"
   },
   "scripts": {

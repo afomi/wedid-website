@@ -17,12 +17,12 @@ layout: default
           <span>{{ page.author }}</span>
           {% endif %}
         </div>
-        <h1 class="mt-4 text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
+        <h1 class="mt-4 text-balance text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
           {{ page.title }}
         </h1>
-        {% if page.excerpt %}
-        <p class="mt-6 text-xl text-neutral-600">
-          {{ page.excerpt }}
+        {% if page.subtitle %}
+        <p class="mt-4 text-balance text-xl text-neutral-600 sm:text-2xl">
+          {{ page.subtitle }}
         </p>
         {% endif %}
       </header>
